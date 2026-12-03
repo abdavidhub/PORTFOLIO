@@ -1,77 +1,397 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/CSS/index.css">
-    <title>Portfolio - Abdoul David Diarrassouba</title>
-</head>
-<script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+<html lang="<%= lang %>">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Saira:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="/fontawesome/css/all.min.css" />
+        <link rel="stylesheet" href="/CSS/index.css" />
+        <title>Portfolio - Abdoul David Diarrassouba</title>
+    </head>
 
-<body class="page-bureau">
-    <main>
-        <section class="bureau-fullscreen">
-            <%- include('layouts/navacceuil', { currentUrl: currentUrl }) %>
-            
-        <div class="fenetre-terminal-acceuil">
-            <div class="terminal-titlebar">
-            <span class="terminal-dot terminal-dot-red"></span>
-            <span class="terminal-dot terminal-dot-yellow"></span>
-            <span class="terminal-dot terminal-dot-green"></span>
-            <span class="terminal-titlebar-text">Terminal</span>
-        </div>
-        <div class="terminal-body" id="terminal-body">
-            <div class="terminal-output" id="terminal-output"></div>
-            <div class="terminal-input-row">
-                <span class="terminal-prompt" aria-hidden="true">
-                    <span class="terminal-prompt-desktop">D:/users/david$></span>
-                    <span class="terminal-prompt-mobile">david$></span>
-                </span>
-                <input type="text" id="terminal-input" class="terminal-input" autocomplete="off" spellcheck="false" aria-label="Entrer une commande">
+    <body class="page-bureau">
+        <%- include('layouts/nav'); -%>
+
+        <% if (succes) { %>
+        <div class="toast-notification toast-success" role="status">
+            <div class="toast-content">
+                <strong><%= succes %></strong>
             </div>
+            <button class="toast-close" type="button" aria-label="<%= t.close %>">&times;</button>
+            <div class="toast-progress"></div>
         </div>
+        <% } %>
+
+        <% if (avertissement) { %>
+        <div class="toast-notification toast-warning" role="status">
+            <div class="toast-content">
+                <strong><%= t.sendWarning %></strong>
+                <p><%= avertissement %></p>
+            </div>
+            <button class="toast-close" type="button" aria-label="<%= t.close %>">&times;</button>
+            <div class="toast-progress"></div>
         </div>
+        <% } %>
 
-         <div class="bureau" aria-label="Raccourcis">
-                <a class="icon-bureau" href="/projet">
-                    <img src="/images/archive_document-logo.svg" alt="" class="icon">
-                    <span class="icon-label">Projets</span>
-                </a>
-
-                <a class="icon-bureau" href="/apropos">
-                    <img src="/images/avataaars.svg" alt="" class="icon">
-                    <span class="icon-label">À propos</span>
-                </a>
-
-                <a class="icon-bureau" href="/contact">
-                    <img src="/images/mail-logo.svg" alt="" class="icon">
-                    <span class="icon-label">Contact</span>
-                </a>
-                <a class="icon-bureau"href="/assets/CV_Abdoul_david.pdf" target="_blank" rel="noopener">
-                    <img src="/images/enveloppe_pdf.svg" alt="" class="icon">
-                    <span class="icon-label">CV.pdf</span>
-                </a>
-                <a class="icon-bureau" href="https://github.com/abdavidhub" target="_blank" rel="noopener">
-                    <img src="/images/github-logo.svg" alt="" class="icon">
-                    <span class="icon-label">Github</span>
-                </a>
-                <a class="icon-bureau" href="https://www.linkedin.com/in/abdoul-david-diarrassouba" target="_blank" rel="noopener">
-                    <img src="/images/linkedin_logo.svg" alt="" class="icon">
-                    <span class="icon-label">LinkedIn</span>
-                </a>
+        <% if (erreur) { %>
+        <div class="toast-notification toast-error" role="alert">
+            <div class="toast-content">
+                <strong><%= t.sendError %></strong>
+                <p><%= erreur %></p>
             </div>
-            <div>
-                        <p class="legende-bureau">Abdoul David _ Développeur Web Full-Stack _ clique sur une icône ou tape dans le terminal.</p>
+            <button class="toast-close" type="button" aria-label="<%= t.close %>">&times;</button>
+            <div class="toast-progress"></div>
+        </div>
+        <% } %>
 
-            </div>
-    </main>
+        <main>
+            <section class="hero-sombre" id="accueil">
+                <h1 class="hero-sombre-titre">Abdoul David</h1>
+                <div class="hs-tuiles" aria-hidden="true">
+                    <div class="hs-tuile hs-cyan" data-x="8" data-y="38" data-rot="-8">
+                        <i class="fa-brands fa-node-js"></i><span>NODE</span>
+                    </div>
+                    <div class="hs-tuile hs-vert" data-x="90" data-y="30" data-rot="6">
+                        <i class="fa-solid fa-database"></i><span>SQL</span>
+                    </div>
+                    <div class="hs-tuile hs-jaune" data-x="22" data-y="64" data-rot="10">
+                        <i class="fa-solid fa-code-branch"></i><span>GIT</span>
+                    </div>
+                    <div class="hs-tuile hs-rouge" data-x="78" data-y="60" data-rot="-6">
+                        <i class="fa-solid fa-bug"></i><span>FIX ME</span>
+                    </div>
+                    <div class="hs-tuile hs-violet" data-x="36" data-y="40" data-rot="12">
+                        <i class="fa-solid fa-bolt"></i><span>FAST</span>
+                    </div>
+                    <div class="hs-tuile hs-rose" data-x="62" data-y="38" data-rot="-10">
+                        <i class="fa-solid fa-plug"></i><span>API</span>
+                    </div>
+                </div>
+                <img
+                    src="/images/MonAvatar.webp"
+                    alt="<%= lang === 'en' ? 'David’s avatar' : 'Avatar de David' %>"
+                    class="hero-sombre-avatar"
+                />
 
-<script src="/js/terminal.js"></script>
+                <div class="hero-sombre-bas">
+                    <p class="hero-sombre-texte">
+                        <span class="ln"
+                            ><span class="in">
+                                <i class="fa-solid fa-code"></i
+                                ><span class="t"><%= t.heroSpecialties[0] %></span>
+                            </span></span
+                        >
+                        <span class="ln"
+                            ><span class="in">
+                                <i class="fa-solid fa-chart-line"></i
+                                ><span class="t"><%= t.heroSpecialties[1] %></span>
+                            </span></span
+                        >
+                        <span class="ln"
+                            ><span class="in">
+                                <i class="fa-solid fa-robot"></i
+                                ><span class="t"><%= t.heroSpecialties[2] %></span>
+                            </span></span
+                        >
+                        <span class="ln"
+                            ><span class="in">
+                                <i class="fa-solid fa-computer"></i
+                                ><span class="t"><%= t.heroSpecialties[3] %></span>
+                            </span></span
+                        >
+                    </p>
 
-</body>
+                    <div class="hero-sombre-boutons">
+                        <a href="/?lang=<%= lang %>#contact" class="btn-degrade"
+                            ><%= t.contactMe %></a
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <section class="works" id="projets">
+                <div class="works-entete">
+                    <h2 class="works-titre"><%= t.myProjects %></h2>
+                    <div class="works-barre"></div>
+                </div>
+
+                <div class="works-liste">
+                    <% projets.forEach(function(p, i) { %>
+                    <% const titreProjet = lang === 'en' && p.titreEn ? p.titreEn : p.titre; %>
+                    <% const descriptionProjet = lang === 'en' && p.descriptionEn ? p.descriptionEn : p.description; %>
+                    <% const categorieProjet = lang === 'en' && p.categorieEn ? p.categorieEn : p.categorie; %>
+                    <article class="work <%= i % 2 === 1 ? 'work--inverse' : '' %>">
+                        <div class="work-visuel">
+                            <% if (p.lienDemo) { %>
+                            <a
+                                class="work-image"
+                                href="<%= p.lienDemo %>"
+                                aria-label="<%= t.viewProject %>: <%= titreProjet %>"
+                            >
+                                <img src="<%= p.image %>" alt="<%= titreProjet %>" loading="lazy" />
+                            </a>
+                            <% } else { %>
+                            <div class="work-image">
+                                <img src="<%= p.image %>" alt="<%= titreProjet %>" loading="lazy" />
+                            </div>
+                            <% } %>
+                            <div class="work-actions">
+                                <% if (p.lienCode) { %>
+                                <a
+                                    class="github"
+                                    href="<%= p.lienCode %>"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="<%= t.sourceCodeFor %> <%= titreProjet %>"
+                                >
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                                <% } %>
+                                <% if (p.lienDemo) { %>
+                                <a
+                                    class="clair"
+                                    href="<%= p.lienDemo %>"
+                                    aria-label="<%= t.openProject %> <%= titreProjet %>"
+                                >
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <% } %>
+                            </div>
+                        </div>
+
+                        <div class="work-carte">
+                            <span class="work-numero" aria-hidden="true"
+                                ><%= String(i + 1).padStart(2, '0') %></span
+                            >
+                            <div class="work-contenu">
+                                <% if (categorieProjet) { %><span class="work-categorie"
+                                    ><%= categorieProjet %></span
+                                ><% } %>
+                                <h3 class="work-nom"><%= titreProjet %></h3>
+                                <% if (descriptionProjet) { %>
+                                <p class="work-texte"><%= descriptionProjet %></p>
+                                <% } %>
+                                <% if (p.stack) { %>
+                                <ul class="work-tags">
+                                    <% (Array.isArray(p.stack) ? p.stack : String(p.stack).split(/[,·]/)).forEach(function(t) { %>
+                                    <li><%= String(t).trim() %></li>
+                                    <% }) %>
+                                </ul>
+                                <% } %>
+                            </div>
+                        </div>
+                    </article>
+                    <% }) %>
+                </div>
+            </section>
+
+            <section class="ap" id="apropos">
+                <div class="ap-in">
+                    <h2 class="ap-titre">
+                        <span><%= t.aboutTitle %></span>
+                    </h2>
+                    <div class="ap-barre"></div>
+
+                    <div class="ap-grille">
+                        <div class="ap-texte">
+                            <p><%= t.aboutIntro %></p>
+                            <p>
+                                <span class="ap-marque"><%= t.aboutStatement %></span>
+                            </p>
+                            <p><%= t.aboutPhilosophy %></p>
+                        </div>
+
+                        <div class="ap-cartes">
+                            <div class="ap-carte c1">
+                                <div class="ap-icone"><i class="fa-solid fa-server"></i></div>
+                                <h3><%= t.backend %></h3>
+                                <p>Node.js, Express, C#/.NET, Python</p>
+                            </div>
+                            <div class="ap-carte c2">
+                                <div class="ap-icone"><i class="fa-solid fa-code"></i></div>
+                                <h3><%= t.frontend %></h3>
+                                <p>JavaScript, Vue.js, React, Tailwind</p>
+                            </div>
+                            <div class="ap-carte c3">
+                                <div class="ap-icone"><i class="fa-solid fa-database"></i></div>
+                                <h3><%= t.data %></h3>
+                                <p>SQL Server, PostgreSQL, MongoDB</p>
+                            </div>
+                            <div class="ap-carte c4">
+                                <div class="ap-icone">
+                                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                                </div>
+                                <h3><%= t.tools %></h3>
+                                <p>Git, GitHub, Jest, Playwright</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ap-sous">
+                        <h3><%= t.journey %><br /><%= t.professional %></h3>
+                    </div>
+
+                    <ol class="ap-parcours">
+                        <svg
+                            class="ap-fil"
+                            aria-hidden="true"
+                            viewBox="0 0 20 100"
+                            preserveAspectRatio="none"
+                        >
+                            <line x1="10" y1="0" x2="10" y2="100" />
+                        </svg>
+                        <svg
+                            class="ap-fil ap-fil-on"
+                            aria-hidden="true"
+                            viewBox="0 0 20 100"
+                            preserveAspectRatio="none"
+                        >
+                            <line x1="10" y1="0" x2="10" y2="100" />
+                        </svg>
+                        <% parcours.forEach(function(p) { %>
+                        <li class="ap-ligne <%= p.actuel ? 'ap-actuel' : '' %>">
+                            <span class="ap-date"
+                                ><% if (p.actuel) { %><span class="ap-current"
+                                    ><%= t.workInProgress %></span
+                                ><% } %>
+                                <%= p.date %></span
+                            >
+                            <div class="ap-poste">
+                                <h4><%= p.poste %></h4>
+                                <small><%= p.lieu %></small>
+                                <% if (p.texte) { %>
+                                <p><%= p.texte %></p>
+                                <% } %>
+                            </div>
+                        </li>
+                        <% }) %>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="contact-accueil" id="contact">
+                <header class="contact-entete">
+                    <h2>Contact</h2>
+                </header>
+                <div class="contact-titre">
+                    <h2 class="contact-mots">
+                        <span class="mot"
+                            ><span class="mot-int"><%= t.contactTogether[0] %></span></span
+                        >
+                        <span class="mot"
+                            ><span class="mot-int"><%= t.contactTogether[1] %></span></span
+                        >
+                        <br />
+                    </h2>
+
+                    <ul class="contact-liens">
+                        <li>
+                            <i class="fa-brands fa-github"></i>
+                            <a
+                                href="https://github.com/abdavidhub"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <%= t.github %>
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fa-brands fa-square-linkedin"></i>
+                            <a
+                                href="https://www.linkedin.com/in/abdoul-david-diarrassouba"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <%= t.linkedin %>
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-file-export"></i>
+                            <a href="/assets/CV_Abdoul_David_Fullstack.pdf" target="_blank" rel="noopener">
+                                <%= t.downloadCv %>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <form action="/contact" method="POST" class="contact-carte">
+                    <input type="hidden" name="lang" value="<%= lang %>" />
+                    <h3><%= t.sendMessage %></h3>
+                    <div class="champ-ligne">
+                        <div class="champ">
+                            <label for="acc-nom"><%= t.name %></label>
+                            <input
+                                type="text"
+                                id="acc-nom"
+                                name="nom"
+                                placeholder="<%= t.namePlaceholder %>"
+                                value="<%= valeurs.nom || '' %>"
+                                autocomplete="name"
+                                required
+                            />
+                        </div>
+                        <div class="champ">
+                            <label for="acc-email"><%= t.email %></label>
+                            <input
+                                type="email"
+                                id="acc-email"
+                                name="email"
+                                placeholder="<%= t.emailPlaceholder %>"
+                                value="<%= valeurs.email || '' %>"
+                                autocomplete="email"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div class="champ">
+                        <label for="acc-objet"><%= t.subject %></label>
+                        <input
+                            type="text"
+                            id="acc-objet"
+                            name="objet"
+                            placeholder="<%= t.subjectPlaceholder %>"
+                            value="<%= valeurs.objet || '' %>"
+                            required
+                        />
+                    </div>
+
+                    <div class="champ">
+                        <label for="acc-message"><%= t.message %></label>
+                        <textarea
+                            id="acc-message"
+                            name="message"
+                            rows="6"
+                            placeholder="<%= t.messagePlaceholder %>"
+                            required
+                        ><%= valeurs.message || '' %></textarea>
+                    </div>
+
+                    <button type="submit" class="bouton bouton-noir">
+                        <%= t.send %>
+                        <span class="bouton-fleche">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
+                    </button>
+                </form>
+            </section>
+        </main>
+        <%- include('layouts/footer'); -%>
+        <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+        <script src="/js/animations-accueil.js"></script>
+        <script src="/js/tuiles-hero.js"></script>
+        <script src="/js/texte-hero.js"></script>
+        <script src="/js/toast.js"></script>
+    </body>
 </html>

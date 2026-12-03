@@ -1,50 +1,123 @@
-<nav class="navbar navbar-expand-lg  perso-navbar" >
-
-    <div class="container-fluid px-2">
-
-        <a class="navbar-brand fw-bold"   href="/">
-            <img src="/images/logo-ad.svg" alt="Logo Abdoul David" class="logo" height="42" width="42">
+<nav class="navbar navbar-expand-lg perso-navbar" aria-label="<%= t.navLabel %>">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/?lang=<%= lang %>">
+            <img
+                src="/images/logo-ad.svg"
+                alt="Logo Abdoul David"
+                class="logo"
+                height="42"
+                width="42"
+            />
         </a>
 
-         <button class="navbar-toggler" 
-            type="button" data-bs-toggle="collapse" 
-            data-bs-target="#navbarResponsive" 
-            aria-controls="navbarResponsive" 
-            aria-expanded="false" 
-            aria-label="Toggle navigation">
-            
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarResponsive"
+            aria-controls="navbarResponsive"
+            aria-expanded="false"
+            aria-label="<%= t.openMenu %>"
+        >
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 ">
-
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link <%= currentUrl === '/' ? 'active' : '' %>" 
-                        aria-current="page" href="/">// accueil<sup class="numero">01</sup> </a>
-                </li>
-
-                <li class="nav-item" >
-                    <a class="nav-link <%= currentUrl === '/projet' ? 'active' : '' %>" 
-                        href="/projet">// projets<sup class="numero">02</sup> </a>
+                    <a class="nav-link" href="/?lang=<%= lang %>#accueil">
+                        //
+                        <%= t.home %><sup class="numero">01</sup></a
+                    >
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link <%= currentUrl === '/apropos' ? 'active' : '' %>" 
-                        href="/apropos">// à propos<sup class="numero">03</sup> </a>
+                    <a class="nav-link" href="/?lang=<%= lang %>#projets">
+                        //
+                        <%= t.projects %><sup class="numero">02</sup></a
+                    >
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link <%= currentUrl === '/contact' ? 'active' : '' %>" 
-                        href="/contact">// contact<sup class="numero">04</sup> </a>
+                    <a class="nav-link" href="/?lang=<%= lang %>#apropos">
+                        //
+                        <%= t.about %><sup class="numero">03</sup></a
+                    >
                 </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/?lang=<%= lang %>#contact">
+                        //
+                        <%= t.contact %><sup class="numero">04</sup></a
+                    >
+                </li>
+                <% if (currentUrl === '/' || currentUrl === '/apropos') { %>
+                <li class="nav-item">
+                    <a
+                        class="nav-link"
+                        href="<%= langSwitchUrl %>"
+                        lang="<%= lang === 'fr' ? 'en' : 'fr' %>"
+                        ><%= lang === 'fr' ? 'EN' : 'FR' %></a
+                    >
+                </li>
+                <% } %>
             </ul>
-            <span class="avatar">
-                <a href="/admin" class="lien-avatar" aria-label="Admin">
-                    <img src="/images/avataaars.svg" alt="Abdoul David" class="avatar">
-                </a>
-            </span>
         </div>
     </div>
-
 </nav>
+
+<script>
+    const navbar = document.querySelector('.perso-navbar');
+    let dernierePosition = window.scrollY;
+    let animationDemandee = false;
+
+    function mettreNavJour() {
+        const positionActuelle = window.scrollY;
+        const descent = positionActuelle > dernierePosition;
+
+        if (descent && positionActuelle > 100) {
+            navbar.classList.add('navbar-cachee');
+        } else if (!descent || positionActuelle <= 100) {
+            navbar.classList.remove('navbar-cachee');
+        }
+
+        navbar.classList.toggle('navbar-fond', positionActuelle > 100);
+        dernierePosition = positionActuelle;
+        animationDemandee = false;
+    }
+
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (animationDemandee) return;
+            animationDemandee = true;
+            window.requestAnimationFrame(mettreNavJour);
+        },
+        { passive: true },
+    );
+
+    mettreNavJour();
+
+    document.querySelectorAll('.perso-navbar .nav-link[href*="#"]').forEach((lien) => {
+        lien.addEventListener('click', (event) => {
+            const destination = new URL(lien.href, window.location.href);
+            if (destination.pathname !== window.location.pathname || !destination.hash) return;
+
+            const section = document.querySelector(destination.hash);
+            if (!section) return;
+
+            event.preventDefault();
+            history.pushState(null, '', destination.hash);
+            if (window.portfolioLenis) {
+                window.portfolioLenis.scrollTo(section, { offset: -navbar.offsetHeight });
+            } else {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            const menu = document.querySelector('#navbarResponsive');
+            if (menu?.classList.contains('show') && window.bootstrap?.Collapse) {
+                window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
+            }
+        });
+    });
+</script>

@@ -1,50 +1,68 @@
-const nodemailer = require("nodemailer");
+const nodemailer = require('nodemailer');
+const { contactMessages } = require('../utils/i18n');
 
-function afficherContact(res, statut, donnees) {
-    return res.status(statut).render("contact", donnees);
+function retournerAccueilContact(res, donnees, lang) {
+    const resultat = donnees.succes ? 'success' : donnees.type || 'error';
+    return res.redirect(303, `/?lang=${lang}&contact=${resultat}#contact`);
 }
 
 exports.envoyerMessage = async (req, res) => {
+    const lang = req.body.lang === 'en' ? 'en' : 'fr';
+    const messages = contactMessages[lang];
     const valeurs = {
-        nom: (req.body.nom || "").trim(),
-        email: (req.body.email || "").trim(),
-        objet: (req.body.objet || "").trim(),
-        message: (req.body.message || "").trim()
+        nom: (req.body.nom || '').trim(),
+        email: (req.body.email || '').trim(),
+        objet: (req.body.objet || '').trim(),
+        message: (req.body.message || '').trim(),
     };
 
     if (Object.values(valeurs).some((valeur) => !valeur)) {
-        return afficherContact(res, 400, {
-            succes: null,
-            erreur: "Veuillez remplir tous les champs.",
-            valeurs
-        });
+        return retournerAccueilContact(
+            res,
+            {
+                succes: null,
+                erreur: messages.required,
+                type: 'warning',
+                valeurs,
+            },
+            lang,
+        );
     }
 
     if (!/^\S+@\S+\.\S+$/.test(valeurs.email)) {
-        return afficherContact(res, 400, {
-            succes: null,
-            erreur: "Veuillez saisir une adresse courriel valide.",
-            valeurs
-        });
+        return retournerAccueilContact(
+            res,
+            {
+                succes: null,
+                erreur: messages.invalidEmail,
+                type: 'warning',
+                valeurs,
+            },
+            lang,
+        );
     }
 
     const variablesRequises = [
-        "SMTP_HOST",
-        "SMTP_PORT",
-        "SMTP_USER",
-        "SMTP_PASS",
-        "BREVO_SENDER_EMAIL",
-        "CONTACT_EMAIL"
+        'SMTP_HOST',
+        'SMTP_PORT',
+        'SMTP_USER',
+        'SMTP_PASS',
+        'BREVO_SENDER_EMAIL',
+        'CONTACT_EMAIL',
     ];
 
     if (variablesRequises.some((nom) => !process.env[nom])) {
-        console.error("Configuration SMTP incomplète.");
+        console.error('Configuration SMTP incomplète.');
 
-        return afficherContact(res, 503, {
-            succes: null,
-            erreur: "Le formulaire est temporairement indisponible.",
-            valeurs
-        });
+        return retournerAccueilContact(
+            res,
+            {
+                succes: null,
+                erreur: messages.unavailable,
+                valeurs,
+            },
+            lang,
+        );
     }
 
     const port = Number(process.env.SMTP_PORT);
@@ -55,8 +73,8 @@ exports.envoyerMessage = async (req, res) => {
         secure: port === 465,
         auth: {
             user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASS
-        }
+            pass: process.env.SMTP_PASS,
+        },
     });
 
     try {
@@ -65,31 +83,35 @@ exports.envoyerMessage = async (req, res) => {
             to: process.env.CONTACT_EMAIL,
             replyTo: valeurs.email,
             subject: `[Portfolio] ${valeurs.objet}`,
-            text: [
-                `Nom : ${valeurs.nom}`,
-                `Courriel : ${valeurs.email}`,
-                "",
-                valeurs.message
-            ].join("\n")
+            text: [`Nom : ${valeurs.nom}`, `Courriel : ${valeurs.email}`, '', valeurs.message].join(
+                '\n',
+            ),
         });
 
         if (!info.accepted?.includes(process.env.CONTACT_EMAIL)) {
-            throw new Error("L’adresse destinataire n’a pas été acceptée par le serveur SMTP.");
+            throw new Error('L’adresse destinataire n’a pas été acceptée par le serveur SMTP.');
         }
 
-        return afficherContact(res, 200, {
-            succes: "Votre message a bien été envoyé.",
-            erreur: null,
-            valeurs: {}
-        });
-
+        return retournerAccueilContact(
+            res,
+            {
+                succes: 'Votre message a bien été envoyé.',
+                erreur: null,
+                valeurs: {},
+            },
+            lang,
+        );
     } catch (error) {
         console.error("Erreur lors de l'envoi du message :", error);
 
-        return afficherContact(res, 500, {
-            succes: null,
-            erreur: "Le message n'a pas pu être envoyé. Veuillez réessayer plus tard.",
-            valeurs
-        });
+        return retournerAccueilContact(
+            res,
+            {
+                succes: null,
+                erreur: messages.failed,
+                valeurs,
+            },
+            lang,
+        );
     }
 };
