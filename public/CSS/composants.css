@@ -6,43 +6,33 @@
     border-radius: 8px;
 
     background: transparent;
-    color: #FDF9F0;
+    color: var(--creme);
 
-    font-family: "Inter", sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.85rem;
     cursor: pointer;
 }
 
 .btn:hover {
-    border-color: #ff7a45;
+    border-color: var(--action-survol);
     text-decoration: none;
 }
 
 .btn-primary {
-    border-color: #481f19;
-    background: #ff7a45;
-    color: #14100c;
+    border-color: var(--brun-fonce);
+    background: var(--action-survol);
+    color: var(--noir-chocolat);
     font-weight: 600;
 }
 
 .btn-primary:hover {
-    border-color: #c85a2e;
-    background: #c85a2e;
+    border-color: var(--brun-survol);
+    background: var(--brun-survol);
 }
 
-.terminal-window,
-.finder-window,
-.mail-window,
 .login-window {
     min-width: 0;
     max-width: 100%;
-}
-
-.terminal-window {
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 8px;
-    background: #050505;
 }
 
 .terminal-titlebar {
@@ -52,7 +42,7 @@
     padding: 0.6rem 0.9rem;
 
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    background: #202020;
+    background: var(--noir-terminal);
 }
 
 .terminal-dot {
@@ -61,68 +51,29 @@
     border-radius: 50%;
 }
 
-.terminal-dot-red { background: #e24b4a; }
-.terminal-dot-yellow { background: #e5b93e; }
-.terminal-dot-green { background: #3fb77a; }
+.terminal-dot-red {
+    background: var(--rouge-terminal);
+}
+.terminal-dot-yellow {
+    background: var(--jaune-terminal);
+}
+.terminal-dot-green {
+    background: var(--vert-terminal);
+}
 
 .terminal-titlebar-text {
     min-width: 0;
     margin-left: 0.5rem;
 
-    color: #FDF9F0;
-    font-family: "IBM Plex Mono", monospace;
+    color: var(--creme);
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 0.78rem;
 }
-
-.terminal-body {
-    max-height: 320px;
-    padding: 2rem 1.1rem;
-    overflow-y: auto;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.85rem;
-    cursor: text;
-}
-
-.terminal-line {
-    margin-bottom: 0.6rem;
-    line-height: 1.55;
-    white-space: pre-wrap;
-}
-
-.terminal-prompt {
-    color: #ff7a45;
-    white-space: nowrap;
-}
-
-.terminal-input-row {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.terminal-input {
-    min-width: 0;
-    flex: 1;
-    padding: 0.4rem 0;
-    border: 0;
-    background: transparent;
-    color: #252422;
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 0.85rem;
-}
-
-.terminal-input:focus {
-    outline: 0;
-}
-
-.terminal-result { color: #252422; }
-.terminal-error { color: #e24b4a; }
-.terminal-echo { color: #e24b4a; }
 
 form label {
     display: block;
     margin: 1rem 0 0.35rem;
-    color: #202020;
+    color: var(--noir-terminal);
     font-size: 0.8rem;
 }
 
@@ -130,17 +81,17 @@ form input,
 form textarea {
     width: 100%;
     min-width: 0;
-    padding: 0.60rem 0.70rem;
+    padding: 0.6rem 0.7rem;
     border: 1px solid rgb(13, 13, 13);
     border-radius: 8px;
     margin-bottom: 1rem;
-    background: #FDF9F0;
-    color: #000000;
+    background: var(--creme);
+    color: var(--noir-total);
 }
 
 form input:focus,
 form textarea:focus {
-    border-color: #ff7a45;
+    border-color: var(--action-survol);
     outline: 0;
 }
 
@@ -157,17 +108,22 @@ form textarea:focus {
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 8px;
-    background: #0d1220;
+    background: var(--noir-login);
 }
 
 .login-body {
     padding: 1.25rem;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 0.9rem;
 }
 
-.login-line { margin-bottom: 0.75rem; color: #8a93ac; }
-.login-erreur { color: #e24b4a; }
+.login-line {
+    margin-bottom: 0.75rem;
+    color: var(--gris-code);
+}
+.login-erreur {
+    color: var(--rouge-terminal);
+}
 
 .login-form {
     display: flex;
@@ -175,9 +131,10 @@ form textarea:focus {
     gap: 0.6rem;
 }
 
-.login-prompt { 
-    flex: 0 0 auto; 
-    color: #ff7a45; }
+.login-prompt {
+    flex: 0 0 auto;
+    color: var(--action-survol);
+}
 
 .login-input {
     flex: 1;
@@ -185,11 +142,15 @@ form textarea:focus {
     border-width: 0 0 1px;
     border-radius: 0;
     background: transparent;
-    font-family: "IBM Plex Mono", monospace;
+    font-family: 'IBM Plex Mono', monospace;
 }
 
-.admin section + section { margin-top: 2rem; }
-.admin-form { margin-bottom: 1rem; }
+.admin section + section {
+    margin-top: 2rem;
+}
+.admin-form {
+    margin-bottom: 1rem;
+}
 
 .admin-projets {
     display: grid;
@@ -201,15 +162,7 @@ form textarea:focus {
     padding: 1rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
-    background:#FDF9F0;
-}
-
-.admin-projet-thumb {
-    width: 100px;
-    height: 100px;
-    margin-bottom: 0.5rem;
-    border-radius: 4px;
-    object-fit: cover;
+    background: var(--creme);
 }
 
 .admin-projet-actions {
@@ -221,6 +174,6 @@ form textarea:focus {
 .admin-logout {
     display: inline-block;
     margin-bottom: 1.5rem;
-    color: #e24b4a;
+    color: var(--rouge-terminal);
     font-size: 0.85rem;
 }

@@ -1,22 +1,18 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const toasts = document.querySelectorAll(".toast-notification");
+document.addEventListener('DOMContentLoaded', () => {
+    const toasts = document.querySelectorAll('.toast-notification');
 
     toasts.forEach((toast) => {
-        const closeButton = toast.querySelector(".toast-close");
+        const closeButton = toast.querySelector('.toast-close');
 
         const fermerToast = () => {
-            if (toast.classList.contains("toast-hide")) return;
+            if (toast.classList.contains('toast-hide')) return;
 
-            toast.classList.add("toast-hide");
+            toast.classList.add('toast-hide');
 
-            toast.addEventListener(
-                "animationend",
-                () => toast.remove(),
-                { once: true }
-            );
+            toast.addEventListener('transitionend', () => toast.remove(), { once: true });
         };
 
-        closeButton?.addEventListener("click", fermerToast);
+        closeButton?.addEventListener('click', fermerToast);
 
         setTimeout(fermerToast, 5000);
     });

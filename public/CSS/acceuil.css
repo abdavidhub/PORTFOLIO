@@ -1,105 +1,215 @@
-.page-bureau main {
-    max-width: none;
-    margin: 0;
-    padding: 0;
-}
+.hero-sombre {
+    --hs-fond: var(--noir);
+    --hs-texte: var(--gris-clair);
+    --hs-titre-haut: var(--gris-deco);
+    --hs-titre-bas: var(--gris-doux);
+    --hs-violet: var(--violet-fonce);
+    --hs-magenta: var(--magenta);
+    --hs-action: var(--action);
+    --hs-gris: var(--gris-doux);
 
-.bureau-fullscreen {
     position: relative;
-
-    width: 100%;
-    min-height: 100dvh;
-    padding: 6.5rem 2rem 3rem;
-
+    min-height: 100svh;
+    padding: clamp(5rem, 9vw, 7rem) clamp(1.25rem, 3vw, 2.5rem) 2rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-}
-
-.bureau {
-    position: relative;
-    width: 100%;
-    display: flex;
-    top: 5rem;
-    flex-direction: vertical;
-    align-items: center;
-    gap: 4rem;
-}
-
-.icon-bureau {
-    width: 82px;
-    padding: 0.5rem 0.25rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-
-    border-radius: 6px;
-    color: #e7eaf2;
-}
-
-.logo-fond {
-    position: absolute;
-    top: 1rem;
-    left: 45%;
-
-    width: 150px;
-    height: 75px;
-    object-fit: contain;
-
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
-}
-
-.icon-bureau:hover,
-.icon-bureau:focus-visible {
-    background: rgba(255, 255, 255, 0.1);
-    outline: 1px solid #481f19;
-    border-radius: 20px;
-    text-decoration: none;
-    transition: 0.2s;
-    transform: translateY(-10px);
-}
-
-.icon {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
-}
-
-.icon-label {
-    color: #252422;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.875rem;
-    text-align: center;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
-}
-
-
-.fenetre-terminal-acceuil {
-    width: 100%;
-    max-width: 680px;
     overflow: hidden;
-    margin-bottom: 5rem;
-    border: 1px solid #481f19;
-    border-radius: 10px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    background: var(--hs-fond);
+    color: var(--hs-texte);
+    font-family: 'Saira', 'Segoe UI', Arial, sans-serif;
 }
 
-.fenetre-terminal-acceuil .terminal-body {
-    max-height: 380px;
+.hero-sombre-titre {
+    margin: 0;
+    font-family: 'Unbounded', 'Arial Black', Impact, sans-serif;
+    font-weight: 900;
+    text-align: center;
+    font-size: clamp(8rem, 5.9vw, 8rem);
+    line-height: 1;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, var(--hs-titre-haut), var(--hs-titre-bas));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 
-.terminal-prompt-mobile {
+.hero-sombre-avatar {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: clamp(220px, 34vw, 480px);
+    height: auto;
+    transform: translateX(-50%);
+    animation: hero-flotte 5s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes hero-flotte {
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+.hero-sombre-bas {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+.hero-sombre-texte {
+    margin: 0;
+    max-width: 19rem;
+    font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+.hero-sombre-boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: flex-end;
+}
+
+.btn-degrade {
+    display: inline-block;
+    padding: 0.9rem 2rem;
+    border: 2px solid var(--blanc);
+    border-radius: 999px;
+    color: var(--noir);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: clamp(0.78rem, 1vw, 0.95rem);
+    transition:
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+.btn-degrade {
+    background: var(--action);
+}
+.btn-degrade:hover,
+.btn-degrade:focus-visible {
+    transform: translateY(-2px);
+    color: var(--blanc);
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .hero-sombre-titre {
+        font-size: clamp(3.2rem, 16vw, 5.5rem);
+        line-height: 0.95;
+        overflow-wrap: anywhere;
+    }
+    .hero-sombre-avatar {
+        width: 70vw;
+    }
+    .hero-sombre-bas {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .hero-sombre-boutons {
+        justify-content: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-sombre-avatar {
+        animation: none;
+    }
+    .btn-degrade {
+        transition: none;
+    }
+}
+
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1.2rem 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.bouton:hover {
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+.bouton-noir {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--noir-brut);
+    color: var(--blanc);
+    border: var(--noir-brut) solid 2px;
+}
+
+.bouton-noir::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--action);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.bouton-noir:hover::before {
+    transform: scaleX(1);
+}
+
+.bouton-fleche .fa-arrow-up-right-from-square {
     display: none;
 }
 
-.legende-bureau {
-    color: #252422;
-    font-family: 'Bagel Fat One', system-ui;
-    font-size: 1.3rem;
-    text-align: center;
-    margin-top: 6rem;
+.bouton-noir:hover .bouton-fleche .fa-arrow-right {
+    display: none;
+}
+
+.bouton-noir:hover .bouton-fleche .fa-arrow-up-right-from-square {
+    display: inline-block;
+}
+
+.bouton-fleche {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--action);
+    color: var(--blanc);
+}
+
+.bouton-noir .bouton-fleche {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--action);
+}
+
+.bouton-noir .bouton-fleche::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--noir-brut);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.bouton-noir:hover .bouton-fleche::before {
+    transform: scaleX(1);
+    background: var(--noir-brut);
 }

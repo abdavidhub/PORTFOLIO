@@ -1,7 +1,94 @@
-<footer class="site-footer ">
+<footer class="footer">
+    <div class="footer-contenu">
+        <div class="footer-gauche">
+            <p class="pied-titre"><%- t.footerLead %></p>
 
-    <div class="footer-inner ">
-        <p>&copy; <%= new Date().getFullYear() %> <a href="">ABDOUL DAVID</a>. Tous droits réservés.</p>
-       
+            <a href="/?lang=<%= lang %>#contact" class="bouton bouton-noir footer-bouton"
+                ><%= t.letsTalk %>
+                <span class="bouton-fleche">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </span>
+            </a>
+
+            <p class="footer-etiquette footer-etiquette-courriel"><%= t.writeMe %></p>
+            <a href="mailto:Abdoul.david@outlook.fr" class="footer-courriel"
+                >Abdoul.david@outlook.fr</a
+            >
+        </div>
+
+        <div class="footer-droite">
+            <div class="footer-colonnes">
+                <div>
+                    <p class="footer-etiquette">Menu</p>
+                    <ul>
+                        <li>
+                            <a href="/?lang=<%= lang %>#accueil"><%= t.home %></a>
+                        </li>
+                        <li>
+                            <a href="/?lang=<%= lang %>#projets"><%= t.projects %></a>
+                        </li>
+                        <li>
+                            <a href="/?lang=<%= lang %>#apropos"><%= t.about %></a>
+                        </li>
+                        <li>
+                            <a href="/?lang=<%= lang %>#contact"><%= t.contact %></a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="footer-etiquette"><%= t.follow %></p>
+                    <ul>
+                        <li>
+                            <a
+                                href="https://github.com/abdavidhub"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >GitHub ↗</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://www.linkedin.com/in/abdoul-david-diarrassouba"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >LinkedIn ↗</a
+                            >
+                        </li>
+                        <li>
+                            <a href="/assets/CV_Abdoul_David.pdf" target="_blank" rel="noopener"
+                                >CV ↗</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-notes">
+                <p><%- t.footerLineOne %></p>
+                <p><%- t.footerLineTwo %></p>
+            </div>
+        </div>
     </div>
+
+    <div class="footer-bas">
+        <a href="https://www.abdavid.dev" target="_blank" rel="noopener noreferrer">
+            <p>
+                &copy;
+                <%= new Date().getFullYear() %>
+                Abdavid
+            </p></a
+        >
+        <a href="/?lang=<%= lang %>#accueil" class="bouton bouton-noir footer-bouton"
+            ><%= t.backToTop %>
+            <span class="bouton-fleche">
+                <i class="fa-solid fa-arrow-up"></i>
+            </span>
+        </a>
+    </div>
+
+    <p class="footer-geant" aria-hidden="true">
+        <span class="footer-nom-desktop">ABD·DAVID</span>
+        <span class="footer-nom-mobile">DAVID</span>
+    </p>
 </footer>
